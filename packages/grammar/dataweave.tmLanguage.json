@@ -1,0 +1,641 @@
+{
+  "name": "DataWeave",
+  "scopeName": "source.dataweave",
+  "fileTypes": [
+    "dwl",
+    "dw"
+  ],
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment-doc"
+        },
+        {
+          "include": "#comment-block"
+        },
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#declarations"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#string-backtick"
+        },
+        {
+          "include": "#date"
+        },
+        {
+          "include": "#regex"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#annotation"
+        },
+        {
+          "include": "#namespaced-name"
+        },
+        {
+          "include": "#anonymous"
+        },
+        {
+          "include": "#keyword-control"
+        },
+        {
+          "include": "#keyword-operator-word"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#core-function"
+        },
+        {
+          "include": "#support-type"
+        },
+        {
+          "include": "#key-colon"
+        },
+        {
+          "include": "#selector-operator"
+        },
+        {
+          "include": "#symbolic-operator"
+        },
+        {
+          "include": "#equality-operator"
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#bracket-group"
+        },
+        {
+          "include": "#brace-group"
+        },
+        {
+          "include": "#comparison-operator"
+        },
+        {
+          "include": "#arithmetic-operator"
+        },
+        {
+          "include": "#assignment-operator"
+        },
+        {
+          "include": "#presence-operator"
+        },
+        {
+          "include": "#union-operator"
+        },
+        {
+          "include": "#accessor"
+        },
+        {
+          "include": "#identifier"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "include": "#version-directive"
+        },
+        {
+          "include": "#separator"
+        },
+        {
+          "include": "#output-directive"
+        },
+        {
+          "include": "#input-directive"
+        },
+        {
+          "include": "#import-directive"
+        },
+        {
+          "include": "#ns-directive"
+        },
+        {
+          "include": "#var-directive"
+        },
+        {
+          "include": "#fun-directive"
+        },
+        {
+          "include": "#type-directive"
+        }
+      ]
+    },
+    "comment-doc": {
+      "name": "comment.block.documentation.dataweave",
+      "begin": "/\\*\\*",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.dataweave"
+        }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "match": "@[A-Za-z_][\\w]*",
+          "name": "storage.type.annotation.documentation.dataweave"
+        }
+      ]
+    },
+    "comment-block": {
+      "name": "comment.block.dataweave",
+      "begin": "/\\*",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.dataweave"
+        }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.dataweave"
+        }
+      }
+    },
+    "comment-line": {
+      "name": "comment.line.double-slash.dataweave",
+      "match": "(//).*",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.dataweave"
+        }
+      }
+    },
+    "version-directive": {
+      "name": "meta.directive.version.dataweave",
+      "match": "^[ \\t]*(%dw)\\s+(\\d+\\.\\d+)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.control.directive.dataweave"
+        },
+        "2": {
+          "name": "constant.numeric.version.dataweave"
+        }
+      }
+    },
+    "separator": {
+      "name": "punctuation.separator.document.dataweave",
+      "match": "^[ \\t]*---(?=[ \\t]*(//.*)?\\r?$)"
+    },
+    "output-directive": {
+      "name": "meta.directive.output.dataweave",
+      "begin": "^[ \\t]*(output)\\b(?=\\s+[A-Za-z][\\w.+-]*/)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.dataweave"
+        }
+      },
+      "end": "\\r?$",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#mime-type"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "input-directive": {
+      "name": "meta.directive.input.dataweave",
+      "begin": "^[ \\t]*(input)\\s+([A-Za-z_][\\w]*)\\b(?=\\s+[A-Za-z][\\w.+-]*/)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.dataweave"
+        },
+        "2": {
+          "name": "variable.other.dataweave"
+        }
+      },
+      "end": "\\r?$",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#mime-type"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "import-directive": {
+      "name": "meta.directive.import.dataweave",
+      "begin": "^[ \\t]*(import)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.directive.dataweave"
+        }
+      },
+      "end": "\\r?$",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "match": "\\*",
+          "name": "variable.language.import-all.dataweave"
+        },
+        {
+          "match": "\\b(as|from)\\b",
+          "name": "keyword.control.dataweave"
+        },
+        {
+          "match": "\\b[A-Za-z_][\\w]*(?:::[A-Za-z_][\\w]*)+\\b",
+          "name": "entity.name.module.dataweave"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.dataweave"
+        },
+        {
+          "include": "#identifier"
+        }
+      ]
+    },
+    "ns-directive": {
+      "name": "meta.directive.ns.dataweave",
+      "match": "^[ \\t]*(ns)\\s+([A-Za-z_][\\w]*)\\s+(\\S+)",
+      "captures": {
+        "1": {
+          "name": "keyword.declaration.namespace.dataweave"
+        },
+        "2": {
+          "name": "entity.name.namespace.dataweave"
+        },
+        "3": {
+          "name": "string.unquoted.url.dataweave"
+        }
+      }
+    },
+    "var-directive": {
+      "name": "meta.directive.var.dataweave",
+      "begin": "^[ \\t]*(var)\\s+([A-Za-z_][\\w]*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.declaration.var.dataweave"
+        },
+        "2": {
+          "name": "entity.name.variable.dataweave"
+        }
+      },
+      "end": "\\r?$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "fun-directive": {
+      "name": "meta.directive.fun.dataweave",
+      "begin": "^[ \\t]*(fun)\\s+([A-Za-z_][\\w]*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.declaration.function.dataweave"
+        },
+        "2": {
+          "name": "entity.name.function.dataweave"
+        }
+      },
+      "end": "\\r?$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "type-directive": {
+      "name": "meta.directive.type.dataweave",
+      "begin": "^[ \\t]*(type)\\s+([A-Za-z_][\\w]*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.declaration.type.dataweave"
+        },
+        "2": {
+          "name": "entity.name.type.dataweave"
+        }
+      },
+      "end": "\\r?$",
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "string-double": {
+      "name": "string.quoted.double.dataweave",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.dataweave"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#interpolation-simple"
+        }
+      ]
+    },
+    "string-single": {
+      "name": "string.quoted.single.dataweave",
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.dataweave"
+        }
+      },
+      "end": "'",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#interpolation-simple"
+        }
+      ]
+    },
+    "string-backtick": {
+      "name": "string.quoted.backtick.dataweave",
+      "begin": "`",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.dataweave"
+        }
+      },
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "#interpolation-simple"
+        }
+      ]
+    },
+    "string-escape": {
+      "name": "constant.character.escape.dataweave",
+      "match": "\\\\(?:u[0-9A-Fa-f]{4}|.)"
+    },
+    "interpolation": {
+      "name": "meta.interpolation.dataweave",
+      "begin": "\\$\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.interpolation.begin.dataweave"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.interpolation.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "interpolation-simple": {
+      "match": "\\$([A-Za-z_][\\w]*)",
+      "captures": {
+        "0": {
+          "name": "meta.interpolation.dataweave"
+        },
+        "1": {
+          "name": "variable.other.dataweave"
+        }
+      }
+    },
+    "date": {
+      "name": "constant.other.datetime.dataweave",
+      "match": "\\|(?:[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?)?(?:Z|[+-][0-9]{2}:?[0-9]{2})?|[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?|P(?:\\d+[YMWD])+(?:T(?:\\d+[HMS])+)?|PT(?:\\d+[HMS])+|(?:Z|[+-][0-9]{2}:[0-9]{2}))\\|"
+    },
+    "regex": {
+      "name": "string.regexp.dataweave",
+      "match": "(?<![\\w)\\]])/(?>\\\\.|\\[(?:\\\\.|[^\\]])*\\]|[^/\\n])+/"
+    },
+    "number": {
+      "name": "constant.numeric.dataweave",
+      "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    "annotation": {
+      "name": "storage.type.annotation.dataweave",
+      "match": "@[A-Za-z_][\\w]*"
+    },
+    "namespaced-name": {
+      "match": "\\b([A-Za-z_][\\w]*)(#)([A-Za-z_][\\w]*)\\b",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.dataweave"
+        },
+        "2": {
+          "name": "punctuation.separator.namespace.dataweave"
+        },
+        "3": {
+          "name": "entity.name.tag.dataweave"
+        }
+      }
+    },
+    "anonymous": {
+      "name": "variable.language.anonymous.dataweave",
+      "match": "\\${1,3}(?![\\w$])"
+    },
+    "keyword-control": {
+      "name": "keyword.control.dataweave",
+      "match": "\\b(?:async|at|case|do|else|enum|for|from|fun|if|import|input|match|ns|output|private|throw|type|unless|update|using|var|yield)\\b"
+    },
+    "keyword-operator-word": {
+      "name": "keyword.operator.word.dataweave",
+      "match": "\\b(?:and|as|default|is|matches|mod|not|or|to)\\b"
+    },
+    "constant": {
+      "name": "constant.language.dataweave",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    "core-function": {
+      "name": "support.function.dataweave",
+      "match": "(?<![.\\w])\\b(?:abs|avg|camelize|capitalize|ceil|contains|dasherize|daysBetween|distinctBy|divideBy|drop|dropWhile|endsWith|entriesOf|fail|filter|filterObject|find|flatMap|flatten|floor|groupBy|indexOf|isBlank|isDecimal|isEmpty|isEven|isInteger|isOdd|itemsOf|joinBy|keysOf|log|lower|map|mapObject|max|min|namesOf|now|orderBy|orElse|pluck|pow|random|read|readUrl|reduce|replace|round|scan|sizeOf|splitAt|splitBy|sqrt|startsWith|sum|take|takeWhile|trim|typeOf|unzip|upper|uuid|valuesOf|write|zip)\\b(?=\\s*(?:\\(|\\$|/|[A-Za-z_{}\"'`\\[]))"
+    },
+    "support-type": {
+      "name": "support.type.dataweave",
+      "match": "\\b(?:Any|Array|Binary|Boolean|CData|Date|DateTime|Iterator|Key|LocalDate|LocalDateTime|LocalTime|Namespace|Nothing|Null|Number|Object|Period|Range|Regex|String|Time|TimeZone|Uri)\\b"
+    },
+    "key-colon": {
+      "match": "\\b([A-Za-z_][\\w]*)\\s*(:)",
+      "captures": {
+        "1": {
+          "name": "entity.name.key.dataweave"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.dataweave"
+        }
+      }
+    },
+    "selector-operator": {
+      "name": "keyword.operator.selector.dataweave",
+      "match": "\\.\\.|\\.\\*|\\.\\?|\\.@|\\.&|\\.#|\\.\\^"
+    },
+    "symbolic-operator": {
+      "name": "keyword.operator.dataweave",
+      "match": "->|~=|\\+\\+|--"
+    },
+    "equality-operator": {
+      "name": "keyword.operator.comparison.dataweave",
+      "match": "==|!=|<=|>="
+    },
+    "paren-group": {
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.group.begin.dataweave"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.group.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "bracket-group": {
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.begin.dataweave"
+        }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "brace-group": {
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.begin.dataweave"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.end.dataweave"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "comparison-operator": {
+      "name": "keyword.operator.comparison.dataweave",
+      "match": "<|>"
+    },
+    "arithmetic-operator": {
+      "name": "keyword.operator.arithmetic.dataweave",
+      "match": "\\+|-|\\*|/|%"
+    },
+    "assignment-operator": {
+      "name": "keyword.operator.assignment.dataweave",
+      "match": "="
+    },
+    "presence-operator": {
+      "name": "keyword.operator.selector.dataweave",
+      "match": "[?!]"
+    },
+    "union-operator": {
+      "name": "keyword.operator.type.union.dataweave",
+      "match": "\\|"
+    },
+    "accessor": {
+      "name": "punctuation.accessor.dataweave",
+      "match": "\\."
+    },
+    "identifier": {
+      "name": "variable.other.dataweave",
+      "match": "\\b[A-Za-z_][\\w]*\\b"
+    },
+    "punctuation": {
+      "name": "punctuation.separator.dataweave",
+      "match": "[,;:]"
+    },
+    "mime-type": {
+      "name": "entity.name.type.mime.dataweave",
+      "match": "\\b[A-Za-z][\\w.+-]*/[\\w.+-]+\\b"
+    }
+  }
+}

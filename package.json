@@ -1,0 +1,15 @@
+{
+  "name": "dw-grammar",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DataWeave 2.0 syntax highlighting monorepo. The TextMate grammar in packages/grammar is the only token-rule source.",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm -r --if-present run test",
+    "validate": "pnpm --filter @dw-grammar/grammar run validate"
+  }
+}
