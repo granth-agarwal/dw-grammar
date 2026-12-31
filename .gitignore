@@ -3,3 +3,4 @@ dist/
 *.log
 .DS_Store
 coverage/
+research/phase-0/experiments/upstream-grammar/data-weave-tmLanguage/
