@@ -1,0 +1,77 @@
+{
+  "capturedDate": "2026-12-31",
+  "source": "VS Code Marketplace public gallery API (Microsoft.VisualStudio.Code.Manifest metadata only; no proprietary grammar files downloaded)",
+  "extensions": {
+    "salesforce.mule-dx-data-weave-client": {
+      "displayName": "Anypoint Code Builder - DataWeave Extension",
+      "publisher": "salesforce",
+      "name": "mule-dx-data-weave-client",
+      "version": "2.13.4",
+      "lastUpdated": "2026-12-17T07:22:06.833Z",
+      "installs": 87285,
+      "rating": { "average": 2.3333332538604736, "count": 3 },
+      "contributes": {
+        "languages": [
+          {
+            "id": "data-weave",
+            "aliases": ["DataWeave", "data-weave"],
+            "extensions": [".dwl"],
+            "mimetypes": ["application/dw"],
+            "firstLine": "%dw 2.0",
+            "configuration": "./language-configuration.json"
+          }
+        ],
+        "grammars": [
+          {
+            "language": "data-weave",
+            "scopeName": "source.data-weave",
+            "path": "./syntaxes/data-weave.tmLanguage"
+          }
+        ]
+      },
+      "hasMarkdownInjection": false
+    },
+    "carlosxfelipe.dataweave-syntax": {
+      "displayName": "DataWeave Syntax Highlighting",
+      "publisher": "carlosxfelipe",
+      "name": "dataweave-syntax",
+      "version": "0.0.1",
+      "lastUpdated": "2026-06-06T01:20:40.577Z",
+      "installs": 149,
+      "license": "MIT",
+      "repository": "https://github.com/carlosxfelipe/dataweave-syntax-extension.git",
+      "contributes": {
+        "languages": [
+          {
+            "id": "dataweave",
+            "aliases": ["DataWeave", "dataweave", "dwl"],
+            "extensions": [".dwl"],
+            "configuration": "./language-configuration.json"
+          }
+        ],
+        "grammars": [
+          {
+            "language": "dataweave",
+            "scopeName": "source.dataweave",
+            "path": "./syntaxes/dataweave.tmLanguage.json"
+          }
+        ]
+      },
+      "hasMarkdownInjection": false
+    }
+  },
+  "openVsxSearch": {
+    "query": "dataweave",
+    "results": [
+      {
+        "namespace": "MuleSoftInc",
+        "name": "dataweave",
+        "displayName": "DataWeave 2.0 (BETA)",
+        "version": "1.2.16",
+        "downloads": 4436,
+        "verified": true,
+        "note": "Legacy beta extension; salesforce.mule-dx-data-weave-client and carlosxfelipe.dataweave-syntax are NOT published on Open VSX."
+      }
+    ]
+  }
+}

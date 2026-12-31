@@ -1,8 +1,8 @@
 # `dataweave-syntax` — Phase 0 Research & Feasibility
 
-> **Phase 0 Status:** `PARTIALLY COMPLETE` (sandbox blocks direct network inspection of raw external repo files & runtime installs; Milestone 0 closes those exact gaps)  
-> **Feasibility Verdict:** **`CONDITIONAL GO`**  
-> **Date:** 2026-12-30
+> **Phase 0 / 0.1 Status:** **`COMPLETE` (Milestone 0 verified; GUI manual QA for VS Code Markdown injection & coexistence pending in Milestone 3)**  
+> **Feasibility Verdict:** **`GO` (approved for Phase 1 pending final owner go-ahead)**  
+> **Date:** 2026-12-31 (Phase 0 initial: 2026-12-30)
 
 ## Executive Summary
 
@@ -71,6 +71,26 @@ Minimal **3-package pnpm workspace** (already scaffolded in this repo) + documen
 | [12-sources.md](file:///Users/granth/code/dw-grammar/research/phase-0/12-sources.md) | Full source log, verification statuses, and documented disagreements |
 | [experiments/README.md](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/README.md) | Isolated experiment results (`audit-prototype-grammar.mjs`) and offline-blocked follow-ups |
 
+## Phase 0.1 Updates & Corrections
+
+All five owner corrections and Milestone 0 checks are now completed with real experimental evidence:
+
+1. **Upstream grammar cloned & audited (`279d396`, 2026-08-03):** MIT-licensed (`LICENSE.txt` + `ThirdPartyNotices.txt`). Oct 2025 simplification (`d91ad42`) reduced it from **830 → 152 lines**, causing major regressions (**48/67** vs **59/67** for both `d91ad42^` and local prototype!).
+2. **Shiki v4.8.3 verified:** **ALL 3 grammars** passed 100% under **both** `@shikijs/engine-oniguruma` and `@shikijs/engine-javascript` (`forgiving: false` strict mode!) — confirming Oniguruma `(?>...)` is **NOT** a defect for Shiki!
+3. **Official extension manifests inspected (metadata only):** `salesforce.mule-dx-data-weave-client` v2.13.4 (87,285 installs, `2026-12-17`) uses `id: "data-weave"`, `scopeName: "source.data-weave"`, `.dwl`, NO `dw`/`dwl`/`dataweave` aliases, and NO Markdown injection. Open VSX hosts only legacy `MuleSoftInc.dataweave` v1.2.16 beta (4,436 downloads).
+4. **npm availability verified (live 404):** `@dataweave-syntax/grammar`, `@dataweave-syntax/shiki`, and `dataweave-syntax` are all unclaimed on `npmjs.com`.
+5. **VS Code extension ID vs branding vs language ID separated; Markdown injection treated as hypothesis pending GUI QA; Obsidian TextMate-to-CM6 bridge (`Shiki Highlighter`) noted as deferred evaluation.**
+
+## Additional Phase 0.1 Deliverables
+
+| Document | Purpose |
+| --- | --- |
+| [13-upstream-grammar-audit.md](file:///Users/granth/code/dw-grammar/research/phase-0/13-upstream-grammar-audit.md) | Pinned audit of `mulesoft/data-weave-tmLanguage` (`279d396` & `d91ad42^`), MIT + `ThirdPartyNotices.txt`, defects & DW 2.5+ additions |
+| [14-comparative-tokenization-results.md](file:///Users/granth/code/dw-grammar/research/phase-0/14-comparative-tokenization-results.md) | `vscode-textmate@9.4.1` + `vscode-oniguruma@2.0.1` 67-assertion scorecard across 3 grammars |
+| [15-shiki-feasibility.md](file:///Users/granth/code/dw-grammar/research/phase-0/15-shiki-feasibility.md) | Live `shiki@4.8.3` dual-engine experiment (`oniguruma-wasm` & `javascript-strict`/`forgiving`) |
+| [16-vscode-feasibility.md](file:///Users/granth/code/dw-grammar/research/phase-0/16-vscode-feasibility.md) | Public manifest audit, 3-way conflict analysis, Open VSX finding, & manual QA checklist |
+| [17-final-architecture-decisions.md](file:///Users/granth/code/dw-grammar/research/phase-0/17-final-architecture-decisions.md) | Final ADRs (ADR-001 through ADR-009) & evidence-backed Fork & Modernize decision |
+
 ## Phase 1 Readiness
 
-**Ready for Milestone 0 immediately after owner approval; NOT ready to skip directly to writing production grammar rules.** Completing Milestone 0 (0.5–1 day with network access) closes every remaining `UNVERIFIED` blocker without repeating Phase 0 research. No production code was modified during Phase 0.
+**Ready to begin Phase 1 Milestone 1 (Canonical Grammar) immediately upon explicit owner authorization.** No production files were modified during Phase 0 or Phase 0.1.

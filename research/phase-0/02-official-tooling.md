@@ -19,9 +19,10 @@ MuleSoft (acquired by Salesforce) provides an **official, actively maintained VS
 - **Name:** Anypoint Code Builder - DataWeave Extension
 - **Marketplace ID:** `salesforce.mule-dx-data-weave-client`
 - **Bundle:** Part of the **Anypoint Extension Pack** (`salesforce.mule-dx-extension-pack`)
-- **Adoption:** **86,149 installs** on the Visual Studio Code Marketplace (`VERIFIED`)
+- **Adoption:** **87,285 installs** on VS Code Marketplace (`v2.13.4`, updated `2026-12-17`, rating 2.33/5 across 3 ratings) (`VERIFIED` Phase 0.1)
+- **Public manifest registration:** `id: "data-weave"`, `aliases: ["DataWeave", "data-weave"]`, `extensions: [".dwl"]`, `mimetypes: ["application/dw"]`, `firstLine: "%dw 2.0"`, `scopeName: "source.data-weave"`, `path: "./syntaxes/data-weave.tmLanguage"`, **NO Markdown injection grammar** (`VERIFIED` Phase 0.1)
 - **License:** **Proprietary** — governed by Salesforce's Main Services Agreement (MSA) or standard online terms (`VERIFIED`)
-- **Open VSX Registry:** **Not published** (`VERIFIED`) — unavailable directly in VSCodium and other Open VSX-default editors
+- **Open VSX Registry:** Current `salesforce.mule-dx-data-weave-client` is **NOT published**; only legacy `MuleSoftInc.dataweave` v1.2.16 beta (4,436 downloads) exists (`VERIFIED` Phase 0.1)
 - **Prerequisites (full pack):** VS Code, Java/OpenJDK, Apache Maven (3.6.3+), Git (`VERIFIED`)
 - **Public feedback tracker:** `forcedotcom/try-acb-feedback` (`VERIFIED`)
 

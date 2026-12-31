@@ -1,0 +1,85 @@
+[
+  {
+    "label": "prototype",
+    "onigVsJsStrictDiffCount": 0,
+    "onigVsJsStrictSampleDiffs": [],
+    "aliasHtmlIdentical": true,
+    "htmlEscapedCorrectly": false,
+    "sampleScopes": {
+      "multilineCommentLine2": [
+        "source.dataweave",
+        "comment.block.dataweave",
+        "source.dataweave",
+        "comment.block.dataweave",
+        "punctuation.definition.comment.end.dataweave"
+      ],
+      "ratioSlashLine8": [
+        "source.dataweave",
+        "string.regexp.dataweave"
+      ],
+      "regexLine9": [
+        "source.dataweave",
+        "string.regexp.dataweave"
+      ],
+      "dateLine10": [
+        "source.dataweave",
+        "constant.other.datetime.dataweave"
+      ]
+    }
+  },
+  {
+    "label": "upstreamHead",
+    "onigVsJsStrictDiffCount": 0,
+    "onigVsJsStrictSampleDiffs": [],
+    "aliasHtmlIdentical": true,
+    "htmlEscapedCorrectly": false,
+    "sampleScopes": {
+      "multilineCommentLine2": [
+        "source.data-weave",
+        "comment.block.dw",
+        "source.data-weave",
+        "comment.block.dw"
+      ],
+      "ratioSlashLine8": [
+        "source.data-weave",
+        "string.regexp.dw"
+      ],
+      "regexLine9": [
+        "source.data-weave",
+        "string.regexp.dw"
+      ],
+      "dateLine10": [
+        "source.data-weave",
+        "constant.numeric.dw"
+      ]
+    }
+  },
+  {
+    "label": "upstreamPre2025",
+    "onigVsJsStrictDiffCount": 0,
+    "onigVsJsStrictSampleDiffs": [],
+    "aliasHtmlIdentical": true,
+    "htmlEscapedCorrectly": false,
+    "sampleScopes": {
+      "multilineCommentLine2": [
+        "source.data-weave",
+        "comment.block.dw",
+        "source.data-weave",
+        "comment.block.dw",
+        "punctuation.definition.comment.dw"
+      ],
+      "ratioSlashLine8": [
+        "source.data-weave",
+        "meta.objectliteral.dw",
+        "variable.object.member.dw"
+      ],
+      "regexLine9": null,
+      "dateLine10": [
+        "source.data-weave",
+        "meta.objectliteral.dw",
+        "variable.object.member.dw",
+        "constant.numeric.dw"
+      ]
+    }
+  }
+]

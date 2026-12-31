@@ -1,0 +1,289 @@
+[
+  {
+    "name": "prototype",
+    "passed": 59,
+    "failed": 8,
+    "total": 67,
+    "failures": [
+      {
+        "id": "03-body-separator-variants",
+        "category": "Body separators",
+        "needle": "---",
+        "line": 1,
+        "reason": "expected /(separator\\.document|body-marker)/i across all slices, got [{\"text\":\"--\",\"scopes\":\"source.dataweave keyword.operator.dataweave\"},{\"text\":\"-\",\"scopes\":\"source.dataweave keyword.operator.arithmetic.dataweave\"}]"
+      },
+      {
+        "id": "03-body-separator-variants",
+        "category": "Body separators",
+        "needle": "---",
+        "line": 2,
+        "reason": "expected /(separator\\.document|body-marker)/i across all slices, got [{\"text\":\"--\",\"scopes\":\"source.dataweave keyword.operator.dataweave\"},{\"text\":\"-\",\"scopes\":\"source.dataweave keyword.operator.arithmetic.dataweave\"}]"
+      },
+      {
+        "id": "08-nested-interpolation",
+        "category": "Nested string interpolation",
+        "needle": "$price",
+        "line": 1,
+        "reason": "forbidden /(interpolation|variable\\.other|entity\\.name\\.variable)/i matched, got [{\"text\":\"$\",\"scopes\":\"source.dataweave meta.directive.var.dataweave string.quoted.double.dataweave meta.interpolation.dataweave\"},{\"text\":\"price\",\"scopes\":\"source.dataweave meta.directive.var.dataweave string.quoted.double.dataweave meta.interpolation.dataweave variable.other.dataweave\"}]"
+      },
+      {
+        "id": "12-date-time-period-vs-union",
+        "category": "Temporal literals vs union types",
+        "needle": "|09:30:00.123-05:00|",
+        "line": 2,
+        "reason": "expected /(datetime|date|constant)/i across all slices, got [{\"text\":\"|\",\"scopes\":\"source.dataweave meta.directive.var.dataweave keyword.operator.type.union.dataweave\"},{\"text\":\"09\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\":\",\"scopes\":\"source.dataweave meta.directive.var.dataweave punctuation.separator.dataweave\"},{\"text\":\"30\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\":\",\"scopes\":\"source.dataweave meta.directive.var.dataweave punctuation.separator.dataweave\"},{\"text\":\"00.123\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\"-\",\"scopes\":\"source.dataweave meta.directive.var.dataweave keyword.operator.arithmetic.dataweave\"},{\"text\":\"05\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\":\",\"scopes\":\"source.dataweave meta.directive.var.dataweave punctuation.separator.dataweave\"},{\"text\":\"00\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\"|\",\"scopes\":\"source.dataweave meta.directive.var.dataweave keyword.operator.type.union.dataweave\"}]"
+      },
+      {
+        "id": "14-division-vs-regex",
+        "category": "Division expressions (NOT regex)",
+        "needle": "/",
+        "line": 0,
+        "reason": "expected /arithmetic/i across all slices, got [{\"text\":\"/\",\"scopes\":\"source.dataweave meta.directive.var.dataweave string.regexp.dataweave\"}]"
+      },
+      {
+        "id": "14-division-vs-regex",
+        "category": "Division expressions (NOT regex)",
+        "needle": "/",
+        "line": 1,
+        "reason": "expected /arithmetic/i across all slices, got [{\"text\":\"/\",\"scopes\":\"source.dataweave meta.directive.var.dataweave string.regexp.dataweave\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "internal",
+        "line": 0,
+        "reason": "expected /(storage\\.modifier|keyword)/i across all slices, got [{\"text\":\"internal\",\"scopes\":\"source.dataweave variable.other.dataweave\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "<~",
+        "line": 0,
+        "reason": "expected /keyword\\.operator/i across all slices, got [{\"text\":\"<\",\"scopes\":\"source.dataweave keyword.operator.comparison.dataweave\"},{\"text\":\"~\",\"scopes\":\"source.dataweave\"}]"
+      }
+    ],
+    "perf": {
+      "lines1000Ms": 44.58,
+      "pathoSlashesMs": 1.27,
+      "pathoUnclosedStrMs": 0.78
+    },
+    "scopeName": "source.dataweave"
+  },
+  {
+    "name": "upstreamHead",
+    "passed": 48,
+    "failed": 19,
+    "total": 67,
+    "failures": [
+      {
+        "id": "02-directives-mime",
+        "category": "Directives & MIME (no regex false positive)",
+        "needle": "application/xml",
+        "line": 1,
+        "reason": "forbidden /string\\.regexp/i matched, got [{\"text\":\"application\",\"scopes\":\"source.data-weave entity.name.variable.dw\"},{\"text\":\"/xml\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "02-directives-mime",
+        "category": "Directives & MIME (no regex false positive)",
+        "needle": "// trailing",
+        "line": 1,
+        "reason": "expected /comment\\.line/i across all slices, got [{\"text\":\"//\",\"scopes\":\"source.data-weave string.regexp.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave\"},{\"text\":\"trailing\",\"scopes\":\"source.data-weave entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "05-nested-functions-generics",
+        "category": "Nested functions & generics",
+        "needle": "outer",
+        "line": 0,
+        "reason": "expected /entity\\.name\\.function/i across all slices, got [{\"text\":\"outer\",\"scopes\":\"source.data-weave entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "05-nested-functions-generics",
+        "category": "Nested functions & generics",
+        "needle": "inner",
+        "line": 1,
+        "reason": "expected /entity\\.name\\.function/i across all slices, got [{\"text\":\"inner\",\"scopes\":\"source.data-weave entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "07-strings-and-escapes",
+        "category": "Strings & escapes",
+        "needle": "q",
+        "line": 1,
+        "reason": "expected /string\\.quoted\\.single/i across all slices, got [{\"text\":\"q\",\"scopes\":\"source.data-weave entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "08-nested-interpolation",
+        "category": "Nested string interpolation",
+        "needle": "$price",
+        "line": 1,
+        "reason": "forbidden /(interpolation|variable\\.other|entity\\.name\\.variable)/i matched, got [{\"text\":\"$\",\"scopes\":\"source.data-weave string.quoted.double.dw keyword.other.dw\"},{\"text\":\"price\",\"scopes\":\"source.data-weave string.quoted.double.dw entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "09-selectors",
+        "category": "Selectors (.. .* .? .@ .& .^ ! ?)",
+        "needle": ".&",
+        "line": 4,
+        "reason": "expected /(selector|storage\\.type)/i across all slices, got [{\"text\":\".\",\"scopes\":\"source.data-weave storage.type.dw\"},{\"text\":\"&\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "09-selectors",
+        "category": "Selectors (.. .* .? .@ .& .^ ! ?)",
+        "needle": "!",
+        "line": 6,
+        "reason": "expected /selector/i across all slices, got [{\"text\":\"!\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "09-selectors",
+        "category": "Selectors (.. .* .? .@ .& .^ ! ?)",
+        "needle": "?",
+        "line": 7,
+        "reason": "expected /selector/i across all slices, got [{\"text\":\"?\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "10-namespaces",
+        "category": "Namespaces (URL not treated as comment)",
+        "needle": "#",
+        "line": 2,
+        "reason": "expected /(namespace|punctuation|selector)/i across all slices, got [{\"text\":\"#\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "11-lambdas-implicit-params",
+        "category": "Lambdas & implicit parameters ($, $$, $$$)",
+        "needle": "$",
+        "line": 1,
+        "reason": "expected /variable/i across all slices, got [{\"text\":\"$\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "11-lambdas-implicit-params",
+        "category": "Lambdas & implicit parameters ($, $$, $$$)",
+        "needle": "$$",
+        "line": 2,
+        "reason": "expected /variable/i across all slices, got [{\"text\":\"$$\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "11-lambdas-implicit-params",
+        "category": "Lambdas & implicit parameters ($, $$, $$$)",
+        "needle": "$$$",
+        "line": 3,
+        "reason": "expected /variable/i across all slices, got [{\"text\":\"$$$\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "12-date-time-period-vs-union",
+        "category": "Temporal literals vs union types",
+        "needle": "|2023-05-01|",
+        "line": 1,
+        "reason": "expected /(datetime|date|constant)/i across all slices, got [{\"text\":\"|\",\"scopes\":\"source.data-weave\"},{\"text\":\"2023\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"5\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"1\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "12-date-time-period-vs-union",
+        "category": "Temporal literals vs union types",
+        "needle": "|09:30:00.123-05:00|",
+        "line": 2,
+        "reason": "expected /(datetime|date|constant)/i across all slices, got [{\"text\":\"|\",\"scopes\":\"source.data-weave\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"9\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave keyword.operator.declaration.dw\"},{\"text\":\"30\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave keyword.operator.declaration.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"0.123\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"5\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave keyword.operator.declaration.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "12-date-time-period-vs-union",
+        "category": "Temporal literals vs union types",
+        "needle": "|P1Y2M|",
+        "line": 3,
+        "reason": "expected /(datetime|date|period|constant)/i across all slices, got [{\"text\":\"|\",\"scopes\":\"source.data-weave\"},{\"text\":\"P1Y2M\",\"scopes\":\"source.data-weave entity.name.variable.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "14-division-vs-regex",
+        "category": "Division expressions (NOT regex)",
+        "needle": "/",
+        "line": 0,
+        "reason": "expected /arithmetic/i across all slices, got [{\"text\":\"/\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "14-division-vs-regex",
+        "category": "Division expressions (NOT regex)",
+        "needle": "/",
+        "line": 1,
+        "reason": "expected /arithmetic/i across all slices, got [{\"text\":\"/\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "17-numbers-scientific",
+        "category": "Numeric literals incl. negative exponent",
+        "needle": "1.5e-3",
+        "line": 0,
+        "reason": "expected /constant\\.numeric/i across all slices, got [{\"text\":\"1.5e\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"3\",\"scopes\":\"source.data-weave constant.numeric.dw\"}]"
+      }
+    ],
+    "perf": {
+      "lines1000Ms": 23.52,
+      "pathoSlashesMs": 0.09,
+      "pathoUnclosedStrMs": 0.25
+    },
+    "scopeName": "source.data-weave"
+  },
+  {
+    "name": "upstreamPre2025",
+    "passed": 59,
+    "failed": 8,
+    "total": 67,
+    "failures": [
+      {
+        "id": "01-header-version",
+        "category": "DataWeave headers",
+        "needle": "2.0",
+        "line": 0,
+        "reason": "expected /constant\\.numeric/i across all slices, got [{\"text\":\"2.0\",\"scopes\":\"source.data-weave meta.directive.version.dw comment.dw\"}]"
+      },
+      {
+        "id": "02-directives-mime",
+        "category": "Directives & MIME (no regex false positive)",
+        "needle": "// trailing",
+        "line": 1,
+        "reason": "expected /comment\\.line/i across all slices, got [{\"text\":\"/\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"/\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave meta.directive.ns.dw\"},{\"text\":\"t\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"r\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"a\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"i\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"l\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"i\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"n\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"g\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"}]"
+      },
+      {
+        "id": "08-nested-interpolation",
+        "category": "Nested string interpolation",
+        "needle": "$price",
+        "line": 1,
+        "reason": "forbidden /(interpolation|variable\\.other|entity\\.name\\.variable)/i matched, got [{\"text\":\"$\",\"scopes\":\"source.data-weave variable.parameter.dw keyword.other.dw\"},{\"text\":\"price\",\"scopes\":\"source.data-weave variable.parameter.dw variable.other.dw\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "internal",
+        "line": 0,
+        "reason": "expected /(storage\\.modifier|keyword)/i across all slices, got [{\"text\":\"internal\",\"scopes\":\"source.data-weave variable.other.dw\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "<~",
+        "line": 0,
+        "reason": "expected /keyword\\.operator/i across all slices, got [{\"text\":\"<\",\"scopes\":\"source.data-weave\"},{\"text\":\"~\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "???",
+        "line": 1,
+        "reason": "expected /keyword\\.operator/i across all slices, got [{\"text\":\"???\",\"scopes\":\"source.data-weave constant.language.undefined.dw\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "update",
+        "line": 2,
+        "reason": "expected /keyword/i across all slices, got [{\"text\":\"update\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "16-update-and-dw2x",
+        "category": "Update expressions (DW 2.3+) & DW 2.5+ <~ / ??? / internal",
+        "needle": "case",
+        "line": 3,
+        "reason": "expected /keyword/i across all slices, got [{\"text\":\"case\",\"scopes\":\"source.data-weave variable.object.member.dw\"}]"
+      }
+    ],
+    "perf": {
+      "lines1000Ms": 37.29,
+      "pathoSlashesMs": 3.51,
+      "pathoUnclosedStrMs": 4.04
+    },
+    "scopeName": "source.data-weave"
+  }
+]

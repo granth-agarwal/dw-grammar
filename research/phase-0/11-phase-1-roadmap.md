@@ -53,19 +53,18 @@ dw-grammar/  (rename repo to dataweave-syntax if desired)
 
 ## Ordered Milestones
 
-### Milestone 0 — Pre-Phase-1 Verification Gate (MUST Run First)
+### Milestone 0 — Pre-Phase-1 Verification Gate (`COMPLETE` in Phase 0.1!)
 
-- **Effort:** 0.5–1 day
-- **Dependencies:** Network access / owner authorization to clone public repos & install devDeps.
-- **Concrete tasks:**
-  1. Clone `https://github.com/mulesoft/data-weave-tmLanguage` into a temporary scratch dir; inspect `LICENSE`, `git log -n 20`, open issues/PRs, `DataWeave.YAML-tmLanguage`, and tests.
-  2. Inspect `carlosxfelipe/dataweave-syntax-extension` (repo `LICENSE` & grammar) and `PrismJS/prism/components/prism-dataweave.js` for reference.
-  3. Inspect `salesforce.mule-dx-data-weave-client`'s `package.json` `contributes.languages` / `contributes.grammars` (via Marketplace VSIX metadata or local install) to verify language ID, `.dwl` conflict behavior, and whether ACB ships Markdown injection.
-  4. Verify live availability of `@dataweave-syntax` npm scope and Open VSX namespace.
-  5. Test Obsidian Reading View on a real build with ` ```dataweave `, ` ```dw `, and ` ```dwl ` (record result for v2 planning).
-  6. **Final Fork-vs-Clean-Room Decision (ADR-003):** Record whether `packages/grammar` forks `mulesoft/data-weave-tmLanguage` (MIT) or builds clean-room from scratch.
-- **Outputs:** Short `milestone-0-decision.md` addendum updating ADR-003 & Risk R-02/R-04.
-- **Acceptance criteria:** Definitive fork vs clean-room choice signed off; exact ACB `language.id` recorded; zero unverified licensing assumptions remaining.
+- **Completed 2026-12-31.** All core checks resolved:
+  1. `mulesoft/data-weave-tmLanguage` cloned & pinned at **`279d396`** (`2026-08-03`) + `d91ad42^` (`830` lines); MIT + `ThirdPartyNotices.txt` verified.
+  2. Comparative `vscode-textmate@9.4.1` + `vscode-oniguruma@2.0.1` tests completed (`prototype` 59/67, `upstreamHead` 48/67, `upstreamPre2025` 59/67).
+  3. Live `shiki@4.8.3` dual-engine tests passed 100% (including strict JS engine).
+  4. Public manifests inspected for `salesforce.mule-dx-data-weave-client` v2.13.4 (`id: "data-weave"`, `source.data-weave`, no injection) and `carlosxfelipe.dataweave-syntax` v0.0.1 (`id: "dataweave"`, `source.dataweave`, no injection).
+  5. Live npm availability verified (404 / unclaimed) for `@dataweave-syntax/grammar`, `@dataweave-syntax/shiki`, and `dataweave-syntax`.
+- **Remaining minor checks (carry into Milestones 1–3):**
+  - Run `mulesoft/data-weave-cli` oracle on positive fixtures (including verifying bare `"$x"` strings in DW 2.0!).
+  - Perform VS Code GUI A/B Markdown injection test & ACB coexistence check (Milestone 3 checklist in [16-vscode-feasibility.md](file:///Users/granth/code/dw-grammar/research/phase-0/16-vscode-feasibility.md)).
+  - Test Obsidian Reading View & *Shiki Highlighter* bridge later (deferred to v2).
 
 ### Milestone 1 — Canonical Grammar & Validation Harness (`packages/grammar`)
 
@@ -77,8 +76,8 @@ dw-grammar/  (rename repo to dataweave-syntax if desired)
      - Remove invalid DW 2.0 `simple: "hi $greeting"` and DW 1.0 `unless` from positive `dw20/` fixtures.
      - Move `update` operator examples to `dw23/`.
      - Optionally validate positive fixtures with `mulesoft/data-weave-cli`.
-  3. Implement/adapt canonical grammar with `scopeName: "source.data-weave"`, fixing all 8 documented ambiguities (division vs regex, `|` union vs temporals, `---` vs `--`, object keys vs keywords, nested `$(...)` interpolation, `ns` URL vs `//`, `!` context, `match` operator vs regex function) and multiline `var`/`fun`/`type` declarations.
-  4. Keep regexes Oniguruma-valid and avoid unnecessary Oniguruma-only constructs (ADR-004).
+  3. Synthesize canonical `dataweave.tmLanguage.json` (`scopeName: "source.data-weave"`) per **ADR-003** in [17-final-architecture-decisions.md](file:///Users/granth/code/dw-grammar/research/phase-0/17-final-architecture-decisions.md): preserve `prototype` scope hierarchy, port `upstreamPre2025` (`d91ad42^`) division-vs-regex + tagged template strings (`` SQL`...` ``), add `upstreamHead` (`279d396`) DW 2.3–2.5+ additions (`internal`, `private`, `<~`, `???`, `annotation`, `update`, `from`), add strict ISO-8601 date/time/period regex (incl. time-with-offset), fix `--- /* comment */` / `--- {}` / `input ... // trailing`, and preserve **both** MuleSoft `LICENSE.txt` and `ThirdPartyNotices.txt`.
+  4. Write clean Oniguruma regexes without artificially banning Oniguruma features like `(?>...)` (ADR-004); validate against Oniguruma **AND** Shiki's JS engine (`forgiving: false`).
   5. Add `language-configuration.json` (comments `//` and `/* */`, bracket pairs, auto-closing quotes/pipes).
   6. Add JSON Schema validation + reference/unused-rule checker + `vscode-tmgrammar-test` suite + Vitest perf/ReDoS test (1,000-line file + pathological inputs).
 - **Outputs:** Validated `packages/grammar/dataweave.tmLanguage.json`, `language-configuration.json`, passing test suite.

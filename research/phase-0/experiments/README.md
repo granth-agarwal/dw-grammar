@@ -38,13 +38,19 @@ Key verified outputs (`EXPERIMENTALLY VERIFIED`):
    - `date` literal rule fails on time literals with timezone offsets (e.g., `|09:30:00.123-05:00|`).
    - `regex` vs division ambiguity: using a non-atomic JS approximation of `repository.regex.match`, `"a / b / c"` falsely matches `"/ b /"` and `"10 / 2 + 6 / 3"` falsely matches `"/ 2 + 6 /"`.
 
-## Experiments NOT Executed (Blocked by Sandbox Network Isolation)
+## Phase 0.1 Experiments Inventory (Executed 2026-12-31)
 
-The following experiments require downloading npm packages or cloning external repositories and should be executed as Pre-Phase-1 Gate tasks once network access is authorized:
+| Path | Purpose | Exact Versions | Status |
+| --- | --- | --- | --- |
+| [upstream-grammar/data-weave-tmLanguage](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/upstream-grammar/data-weave-tmLanguage) | Cloned `mulesoft/data-weave-tmLanguage` pinned at `279d3962e0bef35b11d2a0eaec438b48cd36afa1` (`2026-08-03`) | git HEAD `279d396` | Cloned & audited |
+| [upstream-grammar/DataWeave-pre-oct2025.YAML-tmLanguage](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/upstream-grammar/DataWeave-pre-oct2025.YAML-tmLanguage) | Pre-simplification 830-line snapshot exported from `d91ad42^` | `d91ad42^` | Exported & tested |
+| [tokenizer/run-comparison.mjs](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/tokenizer/run-comparison.mjs) | 67-assertion comparative tokenization + perf test across `prototype`, `upstreamHead`, `upstreamPre2025` | `vscode-textmate@9.4.1`, `vscode-oniguruma@2.0.1`, `js-yaml` | Executed ([results.json](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/tokenizer/results.json)) |
+| [shiki/run-shiki-exp.mjs](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/shiki/run-shiki-exp.mjs) | Dual-engine (`oniguruma-wasm`, `javascript-strict`, `javascript-forgiving`), 3-alias, dark/light theme Shiki test | `shiki@4.8.3`, `js-yaml` | Executed ([results.json](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/shiki/results.json)) |
+| [vscode/marketplace-metadata.json](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/vscode/marketplace-metadata.json) | Captured public `Microsoft.VisualStudio.Code.Manifest` metadata & Open VSX search results | Gallery API (2026-12-31) | Captured |
+| [vscode/markdown-qa-sample.md](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/vscode/markdown-qa-sample.md) | Manual GUI QA fixture for testing VS Code Markdown fences with/without injection | N/A | Ready for Milestone 3 QA |
 
-1. Clone and inspect `mulesoft/data-weave-tmLanguage` HEAD (`DataWeave.YAML-tmLanguage`, `DataWeave.tmLanguage`, license file, commit log, open issues, and test suite).
-2. Inspect `PrismJS/prism` `components/prism-dataweave.js` line-by-line for coverage of DW 2.0–2.x constructs.
-3. Run `vscode-textmate` + `vscode-oniguruma` tokenization tests against both `mulesoft/data-weave-tmLanguage` and the local prototype grammar using a shared fixture corpus.
-4. Verify Shiki (`createHighlighter` and `createHighlighterCore`) with both `@shikijs/engine-oniguruma` and `@shikijs/engine-javascript` in Node and browser bundles.
-5. Verify VS Code Extension Development Host rendering of fenced Markdown blocks (` ```dataweave `, ` ```dw `, ` ```dwl `) with and without a Markdown injection grammar.
-6. Verify Obsidian Reading View vs Live Preview / Source Mode behavior for ` ```dataweave `, ` ```dw `, and ` ```dwl ` on a current Obsidian build.
+## Remaining Manual / Future Checks
+
+1. Verify bare `"$x"` strings in DW 2.0 using `mulesoft/data-weave-cli` runtime oracle (MuleSoft grammar test suite contains `"$x"` despite docs requiring `$(...)`).
+2. Execute VS Code / VSCodium / Cursor / Windsurf GUI checklist ([16-vscode-feasibility.md](file:///Users/granth/code/dw-grammar/research/phase-0/16-vscode-feasibility.md)) — Markdown injection A/B test & ACB v2.13.4 coexistence test.
+3. Evaluate Obsidian Reading View (`prism-dataweave` inclusion) and *Shiki Highlighter* community plugin bridge (deferred to v2).

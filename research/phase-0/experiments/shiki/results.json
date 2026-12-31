@@ -1,0 +1,335 @@
+[
+  {
+    "label": "prototype",
+    "engineName": "oniguruma-wasm",
+    "ok": true,
+    "scopeName": "source.dataweave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "prototype",
+    "engineName": "javascript-strict",
+    "ok": true,
+    "scopeName": "source.dataweave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "prototype",
+    "engineName": "javascript-forgiving",
+    "ok": true,
+    "scopeName": "source.dataweave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 39,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "upstreamHead",
+    "engineName": "oniguruma-wasm",
+    "ok": true,
+    "scopeName": "source.data-weave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "upstreamHead",
+    "engineName": "javascript-strict",
+    "ok": true,
+    "scopeName": "source.data-weave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "upstreamHead",
+    "engineName": "javascript-forgiving",
+    "ok": true,
+    "scopeName": "source.data-weave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 44,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "upstreamPre2025",
+    "engineName": "oniguruma-wasm",
+    "ok": true,
+    "scopeName": "source.data-weave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "upstreamPre2025",
+    "engineName": "javascript-strict",
+    "ok": true,
+    "scopeName": "source.data-weave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  },
+  {
+    "label": "upstreamPre2025",
+    "engineName": "javascript-forgiving",
+    "ok": true,
+    "scopeName": "source.data-weave",
+    "loaded": [
+      "dataweave",
+      "dw",
+      "dwl"
+    ],
+    "aliasResults": {
+      "dataweave": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dw": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      },
+      "dwl": {
+        "spanCount": 46,
+        "darkHasBg": true,
+        "lightDiffersFromDark": true,
+        "multilineCommentLine3": [
+          "   comment --- stays comment */:#6A737D"
+        ]
+      }
+    }
+  }
+]

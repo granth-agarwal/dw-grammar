@@ -1,0 +1,428 @@
+[
+  {
+    "name": "prototype",
+    "scopeName": "source.dataweave",
+    "passed": 48,
+    "failed": 5,
+    "total": 53,
+    "failures": [
+      {
+        "id": "A03-all-divisions-spaced",
+        "line": 0,
+        "text": "/",
+        "reason": "forbidden /string\\.regexp/i at [11,12], got [{\"text\":\"/\",\"scopes\":\"source.dataweave meta.directive.var.dataweave string.regexp.dataweave\"}]"
+      },
+      {
+        "id": "A03-all-divisions-spaced",
+        "line": 1,
+        "text": "/",
+        "reason": "forbidden /string\\.regexp/i at [12,13], got [{\"text\":\"/\",\"scopes\":\"source.dataweave meta.directive.var.dataweave string.regexp.dataweave\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 0,
+        "text": "internal",
+        "reason": "expected /(storage\\.modifier|keyword)/i at [0,8], got [{\"text\":\"internal\",\"scopes\":\"source.dataweave variable.other.dataweave\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 0,
+        "text": "<~",
+        "reason": "expected /keyword\\.operator/i at [26,28], got [{\"text\":\"<\",\"scopes\":\"source.dataweave keyword.operator.comparison.dataweave\"},{\"text\":\"~\",\"scopes\":\"source.dataweave\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 1,
+        "text": "|09:30:00.123-05:00|",
+        "reason": "expected /(datetime|date|constant\\.numeric)/i at [8,28], got [{\"text\":\"|\",\"scopes\":\"source.dataweave meta.directive.var.dataweave keyword.operator.type.union.dataweave\"},{\"text\":\"09\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\":\",\"scopes\":\"source.dataweave meta.directive.var.dataweave punctuation.separator.dataweave\"},{\"text\":\"30\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\":\",\"scopes\":\"source.dataweave meta.directive.var.dataweave punctuation.separator.dataweave\"},{\"text\":\"00.123\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\"-\",\"scopes\":\"source.dataweave meta.directive.var.dataweave keyword.operator.arithmetic.dataweave\"},{\"text\":\"05\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\":\",\"scopes\":\"source.dataweave meta.directive.var.dataweave punctuation.separator.dataweave\"},{\"text\":\"00\",\"scopes\":\"source.dataweave meta.directive.var.dataweave constant.numeric.dataweave\"},{\"text\":\"|\",\"scopes\":\"source.dataweave meta.directive.var.dataweave keyword.operator.type.union.dataweave\"}]"
+      }
+    ],
+    "big1000LineStatsMs": {
+      "min": 27.81,
+      "median": 28.13,
+      "p95": 28.47,
+      "max": 28.71,
+      "mean": 28.1
+    },
+    "comment2000LineMs": 1.76,
+    "pathoStatsMs": {
+      "slashes_500": {
+        "min": 1.03,
+        "median": 1.16,
+        "p95": 1.45,
+        "max": 1.45,
+        "mean": 1.23
+      },
+      "unclosed_str_10000": {
+        "min": 0.82,
+        "median": 0.82,
+        "p95": 1.01,
+        "max": 1.01,
+        "mean": 0.87
+      },
+      "escaped_quotes_1000": {
+        "min": 0.82,
+        "median": 0.84,
+        "p95": 1,
+        "max": 1,
+        "mean": 0.87
+      },
+      "deep_interp_15": {
+        "min": 0.43,
+        "median": 0.45,
+        "p95": 0.53,
+        "max": 0.53,
+        "mean": 0.47
+      },
+      "long_ident_5000": {
+        "min": 0.08,
+        "median": 0.09,
+        "p95": 0.1,
+        "max": 0.1,
+        "mean": 0.09
+      },
+      "malformed_selectors_100": {
+        "min": 9.16,
+        "median": 9.22,
+        "p95": 9.27,
+        "max": 9.27,
+        "mean": 9.22
+      },
+      "many_dashes_2000": {
+        "min": 0.77,
+        "median": 0.78,
+        "p95": 0.95,
+        "max": 0.95,
+        "mean": 0.84
+      }
+    }
+  },
+  {
+    "name": "upstreamHead",
+    "scopeName": "source.data-weave",
+    "passed": 33,
+    "failed": 20,
+    "total": 53,
+    "failures": [
+      {
+        "id": "A03-all-divisions-spaced",
+        "line": 0,
+        "text": "/",
+        "reason": "forbidden /string\\.regexp/i at [11,12], got [{\"text\":\"/\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "A03-all-divisions-spaced",
+        "line": 1,
+        "text": "/",
+        "reason": "forbidden /string\\.regexp/i at [12,13], got [{\"text\":\"/\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "A04-all-divisions-nospace",
+        "line": 0,
+        "text": "/",
+        "reason": "forbidden /string\\.regexp/i at [10,11], got [{\"text\":\"/\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "A04-all-divisions-nospace",
+        "line": 1,
+        "text": "/",
+        "reason": "forbidden /string\\.regexp/i at [11,12], got [{\"text\":\"/\",\"scopes\":\"source.data-weave string.regexp.dw\"}]"
+      },
+      {
+        "id": "A06-escaped-dollar-and-backslash-interpolation",
+        "line": 0,
+        "text": "1",
+        "reason": "forbidden /constant\\.numeric/i at [17,18], got [{\"text\":\"1\",\"scopes\":\"source.data-weave string.quoted.double.dw constant.numeric.dw\"}]"
+      },
+      {
+        "id": "A08-trailing-comments-on-directives",
+        "line": 0,
+        "text": "// out comment",
+        "reason": "expected /comment\\.line/i at [24,38], got [{\"text\":\"//\",\"scopes\":\"source.data-weave string.regexp.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave\"},{\"text\":\"out\",\"scopes\":\"source.data-weave entity.name.variable.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave\"},{\"text\":\"comment\",\"scopes\":\"source.data-weave entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "A08-trailing-comments-on-directives",
+        "line": 1,
+        "text": "// in comment",
+        "reason": "expected /comment\\.line/i at [30,43], got [{\"text\":\"//\",\"scopes\":\"source.data-weave string.regexp.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave\"},{\"text\":\"in\",\"scopes\":\"source.data-weave entity.name.variable.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave\"},{\"text\":\"comment\",\"scopes\":\"source.data-weave entity.name.variable.dw\"}]"
+      },
+      {
+        "id": "A09-separator-and-identifier-dash",
+        "line": 0,
+        "text": "---",
+        "reason": "forbidden /(separator\\.document|body-marker)/i at [9,12], got [{\"text\":\"---\",\"scopes\":\"source.data-weave keyword.operator.body-marker.dw\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": "..",
+        "reason": "expected /(selector)/i at [7,9], got [{\"text\":\"..\",\"scopes\":\"source.data-weave storage.type.dw\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": ".*",
+        "reason": "expected /(selector)/i at [10,12], got [{\"text\":\".*\",\"scopes\":\"source.data-weave storage.type.dw\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": ".@",
+        "reason": "expected /(selector)/i at [13,15], got [{\"text\":\".@\",\"scopes\":\"source.data-weave storage.type.dw\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": ".&",
+        "reason": "expected /(selector)/i at [16,18], got [{\"text\":\".\",\"scopes\":\"source.data-weave storage.type.dw\"},{\"text\":\"&\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": ".^",
+        "reason": "expected /(selector)/i at [19,21], got [{\"text\":\".^\",\"scopes\":\"source.data-weave storage.type.dw\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": "!",
+        "reason": "expected /(selector|variable\\.object\\.member)/i at [24,25], got [{\"text\":\"!\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A10-strict-selector-scopes",
+        "line": 0,
+        "text": "?",
+        "reason": "expected /(selector|variable\\.object\\.member)/i at [27,28], got [{\"text\":\"?\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A14-not-operator-and-leading-zero",
+        "line": 1,
+        "text": "09",
+        "reason": "expected single token for \"09\", got 2 slices: [{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"9\",\"scopes\":\"source.data-weave constant.numeric.dw\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 0,
+        "text": "|2023-05-01|",
+        "reason": "expected /(datetime|date|constant\\.numeric)/i at [8,20], got [{\"text\":\"|\",\"scopes\":\"source.data-weave\"},{\"text\":\"2023\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"5\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"1\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 1,
+        "text": "|09:30:00.123-05:00|",
+        "reason": "expected /(datetime|date|constant\\.numeric)/i at [8,28], got [{\"text\":\"|\",\"scopes\":\"source.data-weave\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"9\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave keyword.operator.declaration.dw\"},{\"text\":\"30\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave keyword.operator.declaration.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"0.123\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"5\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave keyword.operator.declaration.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"0\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 2,
+        "text": "|P1Y2M|",
+        "reason": "expected /(datetime|date|period|constant\\.numeric)/i at [8,15], got [{\"text\":\"|\",\"scopes\":\"source.data-weave\"},{\"text\":\"P1Y2M\",\"scopes\":\"source.data-weave entity.name.variable.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A17-upstream-test-suite-collision",
+        "line": 2,
+        "text": "1.5e-3",
+        "reason": "expected single token for \"1.5e-3\", got 3 slices: [{\"text\":\"1.5e\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave keyword.operator.arithmetic.dw\"},{\"text\":\"3\",\"scopes\":\"source.data-weave constant.numeric.dw\"}]"
+      }
+    ],
+    "big1000LineStatsMs": {
+      "min": 17.56,
+      "median": 17.82,
+      "p95": 17.96,
+      "max": 18.79,
+      "mean": 17.83
+    },
+    "comment2000LineMs": 1.39,
+    "pathoStatsMs": {
+      "slashes_500": {
+        "min": 0.14,
+        "median": 0.15,
+        "p95": 0.16,
+        "max": 0.16,
+        "mean": 0.15
+      },
+      "unclosed_str_10000": {
+        "min": 0.26,
+        "median": 0.29,
+        "p95": 0.33,
+        "max": 0.33,
+        "mean": 0.29
+      },
+      "escaped_quotes_1000": {
+        "min": 0.77,
+        "median": 0.8,
+        "p95": 1.01,
+        "max": 1.01,
+        "mean": 0.86
+      },
+      "deep_interp_15": {
+        "min": 0.1,
+        "median": 0.11,
+        "p95": 0.12,
+        "max": 0.12,
+        "mean": 0.11
+      },
+      "long_ident_5000": {
+        "min": 0.47,
+        "median": 0.49,
+        "p95": 0.54,
+        "max": 0.54,
+        "mean": 0.49
+      },
+      "malformed_selectors_100": {
+        "min": 3.86,
+        "median": 3.89,
+        "p95": 3.95,
+        "max": 3.95,
+        "mean": 3.89
+      },
+      "many_dashes_2000": {
+        "min": 0.35,
+        "median": 0.36,
+        "p95": 0.42,
+        "max": 0.42,
+        "mean": 0.37
+      }
+    }
+  },
+  {
+    "name": "upstreamPre2025",
+    "scopeName": "source.data-weave",
+    "passed": 41,
+    "failed": 12,
+    "total": 53,
+    "failures": [
+      {
+        "id": "A08-trailing-comments-on-directives",
+        "line": 0,
+        "text": "// out comment",
+        "reason": "expected /comment\\.line/i at [24,38], got [{\"text\":\"// out comment\",\"scopes\":\"source.data-weave meta.directive.ns.dw\"}]"
+      },
+      {
+        "id": "A08-trailing-comments-on-directives",
+        "line": 1,
+        "text": "// in comment",
+        "reason": "expected /comment\\.line/i at [30,43], got [{\"text\":\"/\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"/\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave meta.directive.ns.dw\"},{\"text\":\"i\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"n\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\" \",\"scopes\":\"source.data-weave meta.directive.ns.dw\"},{\"text\":\"c\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"o\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"m\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"m\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"e\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"n\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"},{\"text\":\"t\",\"scopes\":\"source.data-weave meta.directive.ns.dw string.mime.dw\"}]"
+      },
+      {
+        "id": "A09-separator-and-identifier-dash",
+        "line": 0,
+        "text": "---",
+        "reason": "forbidden /(separator\\.document|body-marker)/i at [9,12], got [{\"text\":\"---\",\"scopes\":\"source.data-weave keyword.operator.body-marker.dw\"}]"
+      },
+      {
+        "id": "A14-not-operator-and-leading-zero",
+        "line": 0,
+        "text": "not",
+        "reason": "expected /(keyword|operator)/i at [9,12], got [{\"text\":\"not\",\"scopes\":\"source.data-weave invalid\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 0,
+        "text": "internal",
+        "reason": "expected /(storage\\.modifier|keyword)/i at [0,8], got [{\"text\":\"internal\",\"scopes\":\"source.data-weave variable.other.dw\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 0,
+        "text": "<~",
+        "reason": "expected /keyword\\.operator/i at [26,28], got [{\"text\":\"<\",\"scopes\":\"source.data-weave\"},{\"text\":\"~\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 2,
+        "text": "update",
+        "reason": "expected /keyword/i at [10,16], got [{\"text\":\"update\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 2,
+        "text": "case",
+        "reason": "expected /keyword/i at [19,23], got [{\"text\":\"case\",\"scopes\":\"source.data-weave variable.object.member.dw\"}]"
+      },
+      {
+        "id": "A15-dw2x-inline-update-and-metadata",
+        "line": 2,
+        "text": "at",
+        "reason": "expected /keyword/i at [13,15], got [{\"text\":\"at\",\"scopes\":\"source.data-weave\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 0,
+        "text": "|2023-05-01|",
+        "reason": "expected /(datetime|date|constant\\.numeric)/i at [8,20], got [{\"text\":\"|\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"2023\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"05\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"01\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave constant.numeric.dw\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 1,
+        "text": "|09:30:00.123-05:00|",
+        "reason": "expected /(datetime|date|constant\\.numeric)/i at [8,28], got [{\"text\":\"|\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"09\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"30\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"00\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\".\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"123\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"-\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"05\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\":\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"00\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave constant.numeric.dw\"}]"
+      },
+      {
+        "id": "A16-temporal-strict-vs-date-time",
+        "line": 2,
+        "text": "|P1Y2M|",
+        "reason": "expected /(datetime|date|period|constant\\.numeric)/i at [8,15], got [{\"text\":\"|\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"P\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"1\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"Y\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"2\",\"scopes\":\"source.data-weave constant.numeric.dw\"},{\"text\":\"M\",\"scopes\":\"source.data-weave constant.character.escape.dw\"},{\"text\":\"|\",\"scopes\":\"source.data-weave constant.numeric.dw\"}]"
+      }
+    ],
+    "big1000LineStatsMs": {
+      "min": 33.49,
+      "median": 33.75,
+      "p95": 34.29,
+      "max": 34.47,
+      "mean": 33.81
+    },
+    "comment2000LineMs": 1.22,
+    "pathoStatsMs": {
+      "slashes_500": {
+        "min": 1.89,
+        "median": 1.9,
+        "p95": 2.01,
+        "max": 2.01,
+        "mean": 1.92
+      },
+      "unclosed_str_10000": {
+        "min": 6.56,
+        "median": 6.81,
+        "p95": 7.89,
+        "max": 7.89,
+        "mean": 7.16
+      },
+      "escaped_quotes_1000": {
+        "min": 0.81,
+        "median": 0.86,
+        "p95": 0.88,
+        "max": 0.88,
+        "mean": 0.85
+      },
+      "deep_interp_15": {
+        "min": 0.54,
+        "median": 0.56,
+        "p95": 0.64,
+        "max": 0.64,
+        "mean": 0.58
+      },
+      "long_ident_5000": {
+        "min": 0.07,
+        "median": 0.08,
+        "p95": 0.08,
+        "max": 0.08,
+        "mean": 0.08
+      },
+      "malformed_selectors_100": {
+        "min": 6.38,
+        "median": 6.45,
+        "p95": 7.11,
+        "max": 7.11,
+        "mean": 6.61
+      },
+      "many_dashes_2000": {
+        "min": 0.38,
+        "median": 0.38,
+        "p95": 0.38,
+        "max": 0.38,
+        "mean": 0.38
+      }
+    }
+  }
+]

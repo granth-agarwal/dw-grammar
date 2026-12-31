@@ -1,6 +1,6 @@
 # 06 — Architecture Validation & Decision Records (ADRs)
 
-> **Date:** 2026-12-30  
+> **Date:** 2026-12-30 (Updated 2026-12-31 — see [17-final-architecture-decisions.md](file:///Users/granth/code/dw-grammar/research/phase-0/17-final-architecture-decisions.md) for final post-Phase-0.1 decisions!)  
 > Evaluates the proposed grammar-first monorepo architecture critically and records key decisions as ADRs.
 
 ## Architectural Layers (Strict Separation)
@@ -58,15 +58,9 @@
 
 ## ADR-004: Regex Compatibility Target (Oniguruma + Shiki JS Engine)
 
-- **Status:** Accepted for Phase 1
-- **Context:** Shiki v1+ offers both `@shikijs/engine-oniguruma` (WASM) and `@shikijs/engine-javascript` (WASM-free, uses `oniguruma-to-es` transpilation). In our experiment, the local prototype grammar used `(?>...)`, which breaks native JS `RegExp`.
-- **Considered alternatives:**
-  1. Support Oniguruma WASM only.
-  2. Write Oniguruma-valid regexes while avoiding unnecessary Oniguruma-only constructs (like atomic groups `(?>...)`), and test against **both** engines in CI.
-- **Recommended decision:** **Option 2.**
-- **Supporting evidence:** [audit-prototype-grammar.mjs](file:///Users/granth/code/dw-grammar/research/phase-0/experiments/audit-prototype-grammar.mjs) proved 64/65 prototype patterns already compile under native JS `/u`; only 1 rule used `(?>...)`.
-- **Consequences:** Consumers in edge/serverless/browser runtimes (Cloudflare Workers, Astro, VitePress) can use the WASM-free JS engine safely, while VS Code and Shiki Oniguruma remain 100% supported.
-- **Reconsider if:** Solving division-vs-regex or nested interpolation strictly requires an Oniguruma-only feature that `oniguruma-to-es` cannot transpile — document that requirement explicitly and fall back to Oniguruma-only recommendation if unavoidable.
+- **Status:** Superseded by [17-final-architecture-decisions.md](file:///Users/granth/code/dw-grammar/research/phase-0/17-final-architecture-decisions.md) (Phase 0.1 Verified!)
+- **Context:** In Phase 0, testing raw `new RegExp(..., "u")` flagged `prototype`'s `(?>...)` atomic group. In Phase 0.1, testing the **actual** Shiki v4.8.3 JavaScript engine (`createJavaScriptRegexEngine({ forgiving: false })`) proved **both `(?>...)` and POSIX classes `[[:alpha:]]` / `[[:alnum:]]` pass 100%!**
+- **Final decision:** Target Oniguruma + Shiki's Oniguruma and JavaScript engines. Do **NOT** artificially ban valid Oniguruma constructs just to satisfy raw ES `RegExp`.
 
 ## ADR-005: Monorepo Structure & Minimal Package Count
 
